@@ -1,3 +1,5 @@
+# Muhammad Yusuf Saputra - 202512046
+
 # Pendekatan Prosedural
 def hitung_luas_persegi(sisi):
     return sisi * sisi

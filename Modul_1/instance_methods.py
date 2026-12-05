@@ -1,45 +1,27 @@
-class ManajerInventori:
-    def __init__(self):
-        self.inventori = {}
+# Muhammad Yusuf Saputra - 202512046
 
-    def tambah_barang(self, nama_barang, jumlah):
-        if jumlah <= 0:
-            return "Jumlah barang yang ditambahkan harus positif."
-        self.inventori[nama_barang] = self.inventori.get(nama_barang, 0) + jumlah
-        return f"Berhasil menambah {jumlah} {nama_barang}. Stok sekarang: {self.inventori[nama_barang]}"
+class BankAccount:
+    def __init__(self, pemilik, saldo=0):
+        self.pemilik = pemilik
+        self.saldo = saldo
 
-    def hapus_barang(self, nama_barang, jumlah):
-        if nama_barang not in self.inventori:
-            return f"Barang '{nama_barang}' tidak ditemukan di inventori."
-        if jumlah <= 0:
-            return "Jumlah barang yang dikurangi harus positif."
-        if jumlah > self.inventori[nama_barang]:
-            return f"Stok {nama_barang} tidak mencukupi (tersedia: {self.inventori[nama_barang]})."
+    def setor(self, jumlah):
+        if jumlah > 0:
+            self.saldo += jumlah
+            return f"Berhasil setor {jumlah}. Saldo: {self.saldo}"
+        return "Jumlah setor harus positif"
 
-        self.inventori[nama_barang] -= jumlah
-        sisa = self.inventori[nama_barang]
-        if sisa == 0:
-            del self.inventori[nama_barang]
-            return f"Berhasil mengurangi {jumlah} {nama_barang}. Stok habis dan dihapus dari inventori."
-        return f"Berhasil mengurangi {jumlah} {nama_barang}. Sisa stok: {sisa}"
+    def tarik(self, jumlah):
+        if 0 < jumlah <= self.saldo:
+            self.saldo -= jumlah
+            return f"Berhasil tarik {jumlah}. Saldo: {self.saldo}"
+        return "Saldo tidak mencukupi"
 
-    def lihat_inventori(self):
-        if not self.inventori:
-            return "Inventori kosong."
-        daftar = "\n".join(f"- {barang}: {stok}" for barang, stok in self.inventori.items())
-        return f"Daftar Inventori:\n{daftar}"
+    def info_saldo(self):
+        return f"Saldo {self.pemilik}: {self.saldo}"
 
-
-# Demonstrasi semua method
-manajer = ManajerInventori()
-
-print(manajer.tambah_barang("Laptop", 10))
-print(manajer.tambah_barang("Mouse", 25))
-print(manajer.tambah_barang("Laptop", 5))
-print()
-print(manajer.lihat_inventori())
-print()
-print(manajer.hapus_barang("Mouse", 10))
-print(manajer.hapus_barang("Laptop", 15))
-print()
-print(manajer.lihat_inventori())
+# Testing
+akun = BankAccount("Alice", 1000)
+print(akun.setor(500))
+print(akun.tarik(200))
+print(akun.info_saldo())

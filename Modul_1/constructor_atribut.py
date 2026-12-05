@@ -1,35 +1,23 @@
-class Kendaraan:
+# Muhammad Yusuf Saputra - 202512046
+
+class Buku:
     # Class attribute
-    bahan_bakar = "Bensin"
+    perpustakaan = "Perpustakaan STITEK"
 
     # Constructor
-    def __init__(self, merk, warna, tahun):
+    def __init__(self, judul, penulis, tahun):
         # Instance attributes
-        self.merk = merk
-        self.warna = warna
+        self.judul = judul
+        self.penulis = penulis
         self.tahun = tahun
 
-    def info_kendaraan(self):
-        return f"{self.merk} warna {self.warna} ({self.tahun})"
-
+    def info_buku(self):
+        return f"Buku {self.judul} oleh {self.penulis} ({self.tahun})"
 
 # Instansiasi object
-kendaraan1 = Kendaraan("Toyota Avanza", "Hitam", 2022)
-kendaraan2 = Kendaraan("Honda Vario", "Merah", 2023)
+buku1 = Buku("Pemrograman Python", "John Doe", 2023)
+buku2 = Buku("Struktur Data", "Jane Doe", 2022)
 
-# Akses instance attribute (berbeda untuk setiap object)
-print("=== Instance Attribute ===")
-print(kendaraan1.info_kendaraan())
-print(kendaraan2.info_kendaraan())
-
-# Akses class attribute (bisa melalui class maupun object, nilainya sama)
-print("\n=== Class Attribute ===")
-print(f"Via Class: {Kendaraan.bahan_bakar}")
-print(f"Via kendaraan1: {kendaraan1.bahan_bakar}")
-print(f"Via kendaraan2: {kendaraan2.bahan_bakar}")
-
-# Mengubah class attribute melalui class akan memengaruhi semua object
-Kendaraan.bahan_bakar = "Pertamax"
-print("\n=== Setelah Class Attribute Diubah ===")
-print(f"Via kendaraan1: {kendaraan1.bahan_bakar}")
-print(f"Via kendaraan2: {kendaraan2.bahan_bakar}")
+print(buku1.info_buku())
+print(buku2.info_buku())
+print(f"Lokasi: {Buku.perpustakaan}")

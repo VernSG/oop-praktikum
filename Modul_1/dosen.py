@@ -1,3 +1,5 @@
+# Muhammad Yusuf Saputra - 202512046
+
 class Dosen:
     def __init__(self, nama, nidn):
         self.nama = nama

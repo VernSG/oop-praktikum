@@ -1,3 +1,5 @@
+# Muhammad Yusuf Saputra - 202512046
+
 # Pendekatan OOP
 class Persegi:
     def __init__(self, sisi):

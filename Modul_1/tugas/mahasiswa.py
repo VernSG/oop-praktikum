@@ -1,3 +1,5 @@
+# Muhammad Yusuf Saputra - 202512046
+
 class Mahasiswa:
     # Class attribute
     universitas = "STITEK Bontang"
